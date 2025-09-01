@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investor Growth Projections</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .metric-card {
+            background-color: #1F2937; /* bg-gray-800 */
+            border: 1px solid #374151; /* border-gray-700 */
+            border-radius: 0.75rem; /* rounded-xl */
+            padding: 1.5rem; /* p-6 */
+            transition: all 0.3s ease-in-out;
+        }
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .input-field {
+            background-color: #374151; /* bg-gray-700 */
+            border: 1px solid #4B5563; /* border-gray-600 */
+            color: #F9FAFB; /* text-gray-50 */
+            border-radius: 0.5rem; /* rounded-lg */
+            padding: 0.75rem 1rem;
+            width: 100%;
+        }
+        .output-value {
+            color: #22C55E; /* text-green-500 */
+            font-weight: 700;
+            font-size: 1.5rem; /* text-2xl */
+        }
+        .multiple-badge {
+            background-color: #3B82F6; /* bg-blue-600 */
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-weight: 500;
+            font-size: 0.875rem;
+            white-space: nowrap;
+        }
+        .list-item {
+            background-color: #374151;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+        }
+        .reference-link {
+            font-size: 0.75rem;
+            color: #9CA3AF; /* text-gray-400 */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8 max-w-7xl">
+
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl sm:text-5xl font-bold text-white mb-2">Investor Growth Projections</h1>
+            <p class="text-lg text-gray-400 max-w-3xl mx-auto">
+                This interactive model provides a comprehensive analysis of your investment, charting historical returns across past funding rounds while projecting future capital appreciation based on iknowa's target Q1 2026 Seed valuation.
+            </p>
+        </header>
+
+        <!-- Main Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Column: Investment Rounds -->
+            <div class="lg:col-span-2 space-y-6">
+                <h2 class="text-3xl font-bold text-white border-b-2 border-gray-700 pb-2">Company Funding Rounds</h2>
+                
+                <!-- Round 1: Angels -->
+                <div class="metric-card" data-round="1">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
+                        <div>
+                            <h3 class="text-xl font-semibold text-white">Round 1: Angels (Q1 2020)</h3>
+                            <p class="text-sm text-gray-400">Pre-money Valuation: <span class="font-medium text-gray-300">£990,000</span></p>
+                        </div>
+                        <span class="multiple-badge mt-2 sm:mt-0" id="multiple-r1"></span>
+                    </div>
+                    <div>
+                        <label for="investment-r1" class="block text-sm font-medium text-gray-300 mb-2">Your Investment (£)</label>
+                        <input type="text" inputmode="decimal" id="investment-r1" class="input-field" placeholder="e.g., 10,000.00" oninput="handleInput(event)">
+                    </div>
+                    <div class="mt-4 text-center bg-gray-900 p-4 rounded-lg">
+                        <p class="text-sm text-gray-400">Projected Return at Round 4 Valuation</p>
+                        <p id="return-r1" class="output-value">£0.00</p>
+                    </div>
+                </div>
+
+                <hr class="border-gray-700"/>
+
+                <!-- Round 2: Pre-Seed -->
+                <div class="metric-card" data-round="2">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
+                        <div>
+                            <h3 class="text-xl font-semibold text-white">Round 2: Pre-Seed (Q1 2024)</h3>
+                            <p class="text-sm text-gray-400">Pre-money Valuation: <span class="font-medium text-gray-300">£5,250,000</span></p>
+                        </div>
+                        <span class="multiple-badge mt-2 sm:mt-0" id="multiple-r2"></span>
+                    </div>
+                    <div>
+                        <label for="investment-r2" class="block text-sm font-medium text-gray-300 mb-2">Your Investment (£)</label>
+                        <input type="text" inputmode="decimal" id="investment-r2" class="input-field" placeholder="e.g., 25,000.00" oninput="handleInput(event)">
+                    </div>
+                    <div class="mt-4 text-center bg-gray-900 p-4 rounded-lg">
+                        <p class="text-sm text-gray-400">Projected Return at Round 4 Valuation</p>
+                        <p id="return-r2" class="output-value">£0.00</p>
+                    </div>
+                </div>
+                
+                <hr class="border-gray-700"/>
+
+                <!-- Round 3: Pre-Seed+ -->
+                <div class="metric-card" data-round="3">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
+                        <div>
+                            <h3 class="text-xl font-semibold text-white">Round 3: Pre-Seed+ (Q1 2025)</h3>
+                            <p class="text-sm text-gray-400">Pre-money Valuation: <span class="font-medium text-gray-300">£8,900,000</span></p>
+                        </div>
+                        <span class="multiple-badge mt-2 sm:mt-0" id="multiple-r3"></span>
+                    </div>
+                    <div>
+                        <label for="investment-r3" class="block text-sm font-medium text-gray-300 mb-2">Your Investment (£)</label>
+                        <input type="text" inputmode="decimal" id="investment-r3" class="input-field" placeholder="e.g., 50,000.00" oninput="handleInput(event)">
+                    </div>
+                    <div class="mt-4 text-center bg-gray-900 p-4 rounded-lg">
+                        <p class="text-sm text-gray-400">Projected Return at Round 4 Valuation</p>
+                        <p id="return-r3" class="output-value">£0.00</p>
+                    </div>
+                </div>
+
+                <hr class="border-gray-700"/>
+
+                <!-- Round 4: Seed (Target Valuation) -->
+                <div class="metric-card" data-round="4">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                        <div>
+                            <h3 class="text-xl font-semibold text-white">Round 4: Seed (Projected Q1 2026)</h3>
+                            <p class="text-sm text-gray-400">Projected Pre-money Valuation: <span class="font-medium text-gray-300">£23,000,000</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-gray-700"/>
+
+                <!-- Round 5: Series A -->
+                <div class="metric-card opacity-60" data-round="5">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                        <div>
+                            <h3 class="text-xl font-semibold text-white">Round 5: Series A (Projected Q1 2027)</h3>
+                            <p class="text-sm text-gray-400">Projected Pre-money Valuation: <span class="font-medium text-gray-300">£100,000,000</span></p>
+                        </div>
+                    </div>
+                    <p id="series-a-text" class="text-sm text-gray-400 mt-4">The Series A capital injection is architected to catalyze our transition to market dominance. Capital will be strategically deployed across a disciplined, multi-vector growth framework designed to maximize value creation. Key initiatives include: penetrating high-value international markets through established partnership channels; deepening our proprietary financial product stack to enhance monetization and build a durable competitive moat; and aggressively scaling our proven, capital-efficient customer acquisition model. This strategy is engineered to solidify iknowa’s position as indispensable infrastructure for the global property and insurance sectors.</p>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Benchmarking & Info -->
+            <div class="space-y-6">
+                <!-- Calculation Target Valuation Card -->
+                <div class="metric-card bg-green-900/50 border-green-700">
+                    <h3 class="text-xl font-semibold text-white">Target Minimum/ floor Valuation</h3>
+                    <p class="text-sm text-gray-400 mb-2">Round 4: Seed (Projected Q1 2026)</p>
+                    <p class="text-4xl font-bold text-green-400">£23,000,000</p>
+                    <p class="text-xs text-gray-500 mt-2">This is the target valuation used to calculate projected returns.</p>
+                </div>
+
+                <!-- Investment Protocol -->
+                <div class="metric-card">
+                    <h3 class="text-xl font-semibold text-white mb-3">Investment Protocol & Counsel</h3>
+                    <p class="text-gray-300 text-sm mb-3">
+                        Participation in our funding rounds is offered on an <strong class="text-white">invitation-only basis.</strong> This structured approach ensures compliance with all requisite regulatory procedures. As the company develops and issues products regulated by the <strong class="text-white">FCA</strong> and protected by the <strong class="text-white">FSCS</strong>, we adhere to the highest standards of diligence and investor suitability.
+                    </p>
+                    <p class="text-sm text-gray-400">Legal counsel for the Pre-Seed and Pre-Seed+ rounds has been expertly managed by <strong class="text-white">Fox Williams LLP</strong>.</p>
+                </div>
+
+                <!-- Strategic Analysis -->
+                <div id="strategic-analysis-card" class="metric-card">
+                    <h3 class="text-xl font-semibold text-white mb-3">Strategic Analysis & Precedent</h3>
+                    <p class="text-gray-300 mb-4 text-sm">
+                        As an insurance technology company, iknowa's trajectory can be benchmarked against other high-growth firms in the sector. A key precedent is the performance of <strong class="text-white">Marshmallow</strong>, a UK insurtech unicorn, following its early backing by our shared lead investor, <strong class="text-white">Impact X Capital</strong>.
+                    </p>
+                    <p class="text-gray-300 text-sm">
+                        Impact X invested in Marshmallow in late 2019 at a ~$20M valuation¹. By November 2020—less than a year later—Marshmallow's valuation soared to $310M², and has since surpassed $2Bn³. This demonstrates the velocity of capital appreciation possible when a disruptive technology is paired with world-class strategic investment—a synergy we are replicating at iknowa.
+                    </p>
+                    <div class="mt-4 pt-4 border-t border-gray-700 space-y-1">
+                        <p class="reference-link">¹ Sifted, Sept 2021. ² TechCrunch, Nov 2020. ³ TechCrunch, Apr 2025.</p>
+                    </div>
+                </div>
+
+                <!-- Institutional Backing -->
+                <div id="investors-card" class="metric-card">
+                     <h3 class="text-lg font-semibold text-white mb-4">Institutional & Strategic Backing</h3>
+                     <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-200 mb-2">Key Institutional Investors:</h4>
+                            <div id="investor-list" class="flex flex-wrap gap-2 text-sm">
+                                <span class="list-item">VISA</span>
+                                <span class="list-item">Bank Of America</span>
+                                <span class="list-item">Impact X</span>
+                                <span class="list-item">Google</span>
+                                <span class="list-item">UK Government</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-200 mb-2">Strategic Partners:</h4>
+                            <div id="partner-list" class="flex flex-wrap gap-2 text-sm">
+                                <span class="list-item">RIBA</span>
+                                <span class="list-item">RICS</span>
+                                <span class="list-item">TDS</span>
+                                <span class="list-item">HM Land Registry</span>
+                                <span class="list-item">Ordnance Survey</span>
+                            </div>
+                        </div>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const valuations = {
+            1: { preMoney: 990000, name: 'Angels', date: new Date('2020-03-01') },
+            2: { preMoney: 5250000, name: 'Pre-Seed', date: new Date('2024-03-01') },
+            3: { preMoney: 8900000, name: 'Pre-Seed+', date: new Date('2025-03-01') },
+            4: { preMoney: 23000000, name: 'Seed', date: new Date('2026-03-01') }
+        };
+
+        // --- Set the target valuation for calculations to Round 4 ---
+        const targetValuation = valuations[4].preMoney;
+
+        // --- UTILITY FUNCTIONS ---
+        const formatCurrency = (value) => {
+            if (isNaN(value) || value === null) return '£0.00';
+            return value.toLocaleString('en-GB', { style: 'currency', currency: 'GBP', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        };
+
+        const unformatNumber = (value) => {
+            return parseFloat(String(value).replace(/,/g, '')) || 0;
+        };
+
+        // --- CALCULATION LOGIC ---
+        function calculateReturns() {
+            for (let i = 1; i <= 3; i++) {
+                const investmentInput = document.getElementById(`investment-r${i}`);
+                const returnOutput = document.getElementById(`return-r${i}`);
+                const investmentAmount = unformatNumber(investmentInput.value);
+                const roundValuation = valuations[i];
+
+                if (investmentAmount > 0) {
+                    const postMoneyValuation = roundValuation.preMoney + investmentAmount;
+                    const ownershipPercentage = investmentAmount / postMoneyValuation;
+                    const projectedReturnValue = ownershipPercentage * targetValuation;
+                    returnOutput.textContent = formatCurrency(projectedReturnValue);
+                } else {
+                    returnOutput.textContent = '£0.00';
+                }
+            }
+        }
+
+        function calculateMultiples() {
+             for (let i = 1; i <= 3; i++) {
+                const multipleOutput = document.getElementById(`multiple-r${i}`);
+                if (valuations[i+1]) {
+                    const multiple = valuations[i+1].preMoney / valuations[i].preMoney;
+                    const date1 = valuations[i].date;
+                    const date2 = valuations[i+1].date;
+                    const yearDiff = Math.round((date2 - date1) / (1000 * 60 * 60 * 24 * 365.25));
+
+                    let durationText = '';
+                    if (yearDiff < 1) {
+                         durationText = '(Same Quarter)';
+                    } else if (yearDiff === 1) {
+                         durationText = `in 1 year`;
+                    } else {
+                         durationText = `in ${yearDiff} years`;
+                    }
+                    
+                    multipleOutput.textContent = `${multiple.toFixed(2)}x Multiple ${durationText}`;
+                } else {
+                    multipleOutput.style.display = 'none';
+                }
+            }
+        }
+        
+        // --- INPUT HANDLING ---
+        function handleInput(event) {
+            const input = event.target;
+            const originalValue = input.value;
+            const originalCursor = input.selectionStart;
+
+            let numericValue = input.value.replace(/[^0-9.]/g, '');
+            let parts = numericValue.split('.');
+            
+            if (parts.length > 2) {
+                numericValue = parts[0] + '.' + parts.slice(1).join('');
+            }
+            
+            if (parts[1] && parts[1].length > 2) {
+                 numericValue = parts[0] + '.' + parts[1].substring(0, 2);
+            }
+            
+            parts = numericValue.split('.');
+            let integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            let formattedValue = parts.length > 1 ? integerPart + '.' + parts[1] : integerPart;
+
+            if (originalValue !== formattedValue) {
+                input.value = formattedValue;
+                const newCursor = originalCursor + (formattedValue.length - originalValue.length);
+                if(input.setSelectionRange) {
+                    input.setSelectionRange(newCursor, newCursor);
+                }
+            }
+            
+            calculateReturns();
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            calculateMultiples();
+            calculateReturns();
+        });
+    </script>
+
+</body>
+</html>
